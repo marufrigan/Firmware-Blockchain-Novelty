@@ -1,0 +1,109 @@
+[
+  {
+    "inputs": [
+      {"internalType": "bytes32", "name": "deviceId", "type": "bytes32"},
+      {"internalType": "uint256", "name": "version", "type": "uint256"},
+      {"internalType": "bytes32", "name": "firmwareHash", "type": "bytes32"}
+    ],
+    "name": "registerFirmware",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {"internalType": "bytes32", "name": "deviceId", "type": "bytes32"},
+      {"internalType": "uint256", "name": "version", "type": "uint256"},
+      {"internalType": "bytes32", "name": "firmwareHash", "type": "bytes32"}
+    ],
+    "name": "verifyFirmwareTx",
+    "outputs": [{"internalType": "bool", "name": "isValid", "type": "bool"}],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {"internalType": "bytes32", "name": "deviceId", "type": "bytes32"},
+      {"internalType": "uint256", "name": "version", "type": "uint256"},
+      {"internalType": "bytes32", "name": "firmwareHash", "type": "bytes32"}
+    ],
+    "name": "verifyFirmwareView",
+    "outputs": [
+      {"internalType": "bool", "name": "isValid", "type": "bool"},
+      {"internalType": "bool", "name": "rollbackBlocked", "type": "bool"}
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {"internalType": "bytes32", "name": "deviceId", "type": "bytes32"},
+      {"internalType": "uint256", "name": "version", "type": "uint256"}
+    ],
+    "name": "getFirmwareInfo",
+    "outputs": [
+      {"internalType": "bytes32", "name": "firmwareHash", "type": "bytes32"},
+      {"internalType": "uint256", "name": "timestamp", "type": "uint256"},
+      {"internalType": "address", "name": "registeredBy", "type": "address"},
+      {"internalType": "bool", "name": "exists", "type": "bool"}
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {"internalType": "bytes32", "name": "deviceId", "type": "bytes32"}
+    ],
+    "name": "getLatestVersion",
+    "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {"internalType": "string", "name": "deviceIdString", "type": "string"}
+    ],
+    "name": "deviceIdFromString",
+    "outputs": [{"internalType": "bytes32", "name": "", "type": "bytes32"}],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {"indexed": true, "internalType": "bytes32", "name": "deviceId", "type": "bytes32"},
+      {"indexed": true, "internalType": "uint256", "name": "version", "type": "uint256"},
+      {"indexed": false, "internalType": "bytes32", "name": "firmwareHash", "type": "bytes32"},
+      {"indexed": true, "internalType": "address", "name": "registeredBy", "type": "address"},
+      {"indexed": false, "internalType": "uint256", "name": "timestamp", "type": "uint256"}
+    ],
+    "name": "FirmwareRegistered",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {"indexed": true, "internalType": "bytes32", "name": "deviceId", "type": "bytes32"},
+      {"indexed": true, "internalType": "uint256", "name": "version", "type": "uint256"},
+      {"indexed": false, "internalType": "bytes32", "name": "firmwareHash", "type": "bytes32"},
+      {"indexed": false, "internalType": "bool", "name": "isValid", "type": "bool"},
+      {"indexed": false, "internalType": "bool", "name": "rollbackBlocked", "type": "bool"},
+      {"indexed": true, "internalType": "address", "name": "verifiedBy", "type": "address"},
+      {"indexed": false, "internalType": "uint256", "name": "timestamp", "type": "uint256"}
+    ],
+    "name": "FirmwareVerified",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {"indexed": true, "internalType": "bytes32", "name": "deviceId", "type": "bytes32"},
+      {"indexed": false, "internalType": "uint256", "name": "attemptedVersion", "type": "uint256"},
+      {"indexed": false, "internalType": "uint256", "name": "currentLatestVersion", "type": "uint256"},
+      {"indexed": true, "internalType": "address", "name": "attemptedBy", "type": "address"},
+      {"indexed": false, "internalType": "uint256", "name": "timestamp", "type": "uint256"}
+    ],
+    "name": "RollbackAttempted",
+    "type": "event"
+  }
+]
